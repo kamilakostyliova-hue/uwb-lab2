@@ -1,0 +1,49 @@
+{
+  "environment": "LocalStack; not AWS submission evidence",
+  "timestamp": "2026-11-27T15:23:00.401506+00:00",
+  "bucket": "uwb-kamila-lab3",
+  "own_key": "kamila/input/orders.csv",
+  "control_key": "control/input/control.csv",
+  "checks": [
+    {
+      "check": "Preparation identity",
+      "arn": "arn:aws:iam::000000000000:root"
+    },
+    {
+      "check": "Block Public Access",
+      "configuration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      }
+    },
+    {
+      "check": "Private bucket",
+      "public_policy": false,
+      "public_acl": false
+    },
+    {
+      "check": "Control object exists (administrator)",
+      "http": 200,
+      "bytes": 73
+    },
+    {
+      "check": "Same reader session for both reads",
+      "arn": "arn:aws:sts::000000000000:assumed-role/uwb-kamila-input-reader/kamila-lab3-read-test"
+    },
+    {
+      "check": "Read own prefix",
+      "http": 200,
+      "records": 12,
+      "sha256": "98cc2506fe3244bb99e77508001c7cc825c348b112e7f98d6b99cedab4ab89c7"
+    },
+    {
+      "check": "Read control prefix",
+      "result": "UNEXPECTED ALLOW"
+    }
+  ],
+  "reader_arn": "arn:aws:sts::000000000000:assumed-role/uwb-kamila-input-reader/kamila-lab3-read-test",
+  "result": "FAIL",
+  "failure": "IAM enforcement ineffective; this is NOT a successful Lab 3 test"
+}
