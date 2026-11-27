@@ -1,0 +1,6 @@
+{
+  "s3": "http://uwb-raport-static.s3-website.localhost.localstack.cloud:4566/",
+  "ola": "http://xk7v8bgldyfjmcrnixtqifg6p99uwz69.lambda-url.us-east-1.localhost.localstack.cloud:4566/?imie=Ola",
+  "jan": "http://xk7v8bgldyfjmcrnixtqifg6p99uwz69.lambda-url.us-east-1.localhost.localstack.cloud:4566/?imie=Jan",
+  "missing": "http://xk7v8bgldyfjmcrnixtqifg6p99uwz69.lambda-url.us-east-1.localhost.localstack.cloud:4566/"
+}

@@ -1,0 +1,559 @@
+Actual deployment commands; dummy AWS credentials inside awslocal.
+
+> docker compose up -d --wait
+ Container uwb-lab2-localstack-1 Running 
+ Container uwb-lab2-localstack-1 Waiting 
+ Container uwb-lab2-localstack-1 Healthy 
+
+> docker compose images
+CONTAINER               REPOSITORY              TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+uwb-lab2-localstack-1   localstack/localstack   latest              linux/amd64         731df9eb676c        1.63GB              2 hours ago
+
+> docker pull public.ecr.aws/lambda/python:3.12
+3.12: Pulling from lambda/python
+Digest: sha256:ad2f55fe2cf91a997bc986410cab85a41b7c7bae65ba881e69173a76d022133e
+Status: Image is up to date for public.ecr.aws/lambda/python:3.12
+public.ecr.aws/lambda/python:3.12
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api list-buckets
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "Buckets": [
+        {
+            "Name": "uwb-raport-static",
+            "CreationDate": "2026-11-27T14:44:03.000Z",
+            "BucketRegion": "us-east-1",
+            "BucketArn": "arn:aws:s3:::uwb-raport-static"
+        },
+        {
+            "Name": "uwb-raport-templates",
+            "CreationDate": "2026-11-27T14:44:03.000Z",
+            "BucketRegion": "us-east-1",
+            "BucketArn": "arn:aws:s3:::uwb-raport-templates"
+        }
+    ],
+    "Owner": {
+        "ID": "75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a"
+    },
+    "Prefix": null
+}
+
+> docker compose cp bucket-policy.json localstack:/tmp/bucket-policy.json
+ uwb-lab2-localstack-1 Copying bucket-policy.json to uwb-lab2-localstack-1:/tmp/bucket-policy.json
+ uwb-lab2-localstack-1 Copied bucket-policy.json to uwb-lab2-localstack-1:/tmp/bucket-policy.json
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-bucket-policy --bucket uwb-raport-static --policy file:///tmp/bucket-policy.json
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-bucket-website --bucket uwb-raport-static --website-configuration {\"IndexDocument\":{\"Suffix\":\"index.html\"}}
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+
+> docker compose cp build\index.html localstack:/tmp/index.html
+ uwb-lab2-localstack-1 Copying build\index.html to uwb-lab2-localstack-1:/tmp/index.html
+ uwb-lab2-localstack-1 Copied build\index.html to uwb-lab2-localstack-1:/tmp/index.html
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-object --bucket uwb-raport-static --key index.html --body /tmp/index.html --content-type "text/html; charset=utf-8"
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "ETag": "\"30cf40d467ebbc4fc5dd2cde87e3fbd4\"",
+    "ChecksumCRC32": "edPvbA==",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256"
+}
+
+> docker compose cp www\style.css localstack:/tmp/style.css
+ uwb-lab2-localstack-1 Copying www\style.css to uwb-lab2-localstack-1:/tmp/style.css
+ uwb-lab2-localstack-1 Copied www\style.css to uwb-lab2-localstack-1:/tmp/style.css
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-object --bucket uwb-raport-static --key style.css --body /tmp/style.css --content-type "text/css; charset=utf-8"
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "ETag": "\"0e5c364e06e58ec9f5615116d1bd6364\"",
+    "ChecksumCRC32": "hv0jyA==",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256"
+}
+
+> docker compose cp www\index.html localstack:/tmp/index.html
+ uwb-lab2-localstack-1 Copying www\index.html to uwb-lab2-localstack-1:/tmp/index.html
+ uwb-lab2-localstack-1 Copied www\index.html to uwb-lab2-localstack-1:/tmp/index.html
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-object --bucket uwb-raport-static --key index.html --body /tmp/index.html --content-type "text/html; charset=utf-8"
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "ETag": "\"8dc0c8039201accec493880d973bc185\"",
+    "ChecksumCRC32": "YkxN9g==",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256"
+}
+
+> docker compose cp build\template.html localstack:/tmp/template.html
+ uwb-lab2-localstack-1 Copying build\template.html to uwb-lab2-localstack-1:/tmp/template.html
+ uwb-lab2-localstack-1 Copied build\template.html to uwb-lab2-localstack-1:/tmp/template.html
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-object --bucket uwb-raport-templates --key template.html --body /tmp/template.html --content-type "text/html; charset=utf-8"
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "ETag": "\"3df6f879615bf99f238b63b6d49ae998\"",
+    "ChecksumCRC32": "4DagjA==",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256"
+}
+
+> docker compose cp build\function.zip localstack:/tmp/function.zip
+ uwb-lab2-localstack-1 Copying build\function.zip to uwb-lab2-localstack-1:/tmp/function.zip
+ uwb-lab2-localstack-1 Copied build\function.zip to uwb-lab2-localstack-1:/tmp/function.zip
+
+> docker compose exec -T localstack awslocal --region us-east-1 iam list-roles
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "Roles": [
+        {
+            "Path": "/",
+            "RoleName": "uwb-lambda-role",
+            "RoleId": "AROAQAAAAAAAITCVKVF6Y",
+            "Arn": "arn:aws:iam::000000000000:role/uwb-lambda-role",
+            "CreateDate": "2026-11-27T14:44:12.457935Z",
+            "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Principal": {
+                            "Service": "lambda.amazonaws.com"
+                        },
+                        "Action": "sts:AssumeRole"
+                    }
+                ]
+            },
+            "MaxSessionDuration": 3600
+        }
+    ]
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 iam put-role-policy --role-name uwb-lambda-role --policy-name ReadTemplate --policy-document "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::uwb-raport-templates/template.html\"}]}"
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda list-functions
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "Functions": [
+        {
+            "FunctionName": "uwb-raport",
+            "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:uwb-raport",
+            "Runtime": "python3.12",
+            "Role": "arn:aws:iam::000000000000:role/uwb-lambda-role",
+            "Handler": "handler.handler",
+            "CodeSize": 1143,
+            "Description": "",
+            "Timeout": 20,
+            "MemorySize": 128,
+            "LastModified": "2026-11-27T14:44:15.005+0000",
+            "CodeSha256": "Rl22T6m3RSXQYiz89sgMs/3SJMdy8cA4EFKG3Cf/biw=",
+            "Version": "$LATEST",
+            "Environment": {
+                "Variables": {
+                    "TEMPLATE_BUCKET": "uwb-raport-templates"
+                }
+            },
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "6c477ecc-ca4b-45e1-8800-163cc34469e9",
+            "PackageType": "Zip",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/uwb-raport"
+            }
+        }
+    ]
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda update-function-code --function-name uwb-raport --zip-file fileb:///tmp/function.zip
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "FunctionName": "uwb-raport",
+    "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:uwb-raport",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::000000000000:role/uwb-lambda-role",
+    "Handler": "handler.handler",
+    "CodeSize": 1143,
+    "Description": "",
+    "Timeout": 20,
+    "MemorySize": 128,
+    "LastModified": "2026-11-27T14:54:29.950+0000",
+    "CodeSha256": "Rl22T6m3RSXQYiz89sgMs/3SJMdy8cA4EFKG3Cf/biw=",
+    "Version": "$LATEST",
+    "Environment": {
+        "Variables": {
+            "TEMPLATE_BUCKET": "uwb-raport-templates"
+        }
+    },
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "fc0cb4b1-9595-4456-afdd-9d6f34db9888",
+    "State": "Active",
+    "LastUpdateStatus": "InProgress",
+    "LastUpdateStatusReason": "The function is being created.",
+    "LastUpdateStatusReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:8eeff65f6809a3ce81507fe733fe09b835899b99481ba22fd75b5a7338290ec1"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/uwb-raport"
+    }
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda wait function-updated-v2 --function-name uwb-raport
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda list-function-url-configs --function-name uwb-raport
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "FunctionUrlConfigs": []
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda create-function-url-config --function-name uwb-raport --auth-type NONE
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "FunctionUrl": "http://xk7v8bgldyfjmcrnixtqifg6p99uwz69.lambda-url.us-east-1.localhost.localstack.cloud:4566/",
+    "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:uwb-raport",
+    "AuthType": "NONE",
+    "CreationTime": "2026-11-27T14:54:32.414+0000"
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda add-permission --function-name uwb-raport --statement-id PublicFunctionUrl --action lambda:InvokeFunctionUrl --principal * --function-url-auth-type NONE
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "Statement": "{\"Sid\": \"PublicFunctionUrl\", \"Effect\": \"Allow\", \"Action\": \"lambda:InvokeFunctionUrl\", \"Resource\": \"arn:aws:lambda:us-east-1:000000000000:function:uwb-raport\", \"Principal\": \"*\", \"Condition\": {\"StringEquals\": {\"lambda:FunctionUrlAuthType\": \"NONE\"}}}"
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 lambda add-permission --function-name uwb-raport --statement-id PublicInvokeViaUrl --action lambda:InvokeFunction --principal * --invoked-via-function-url
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "Statement": "{\"Sid\": \"PublicInvokeViaUrl\", \"Effect\": \"Allow\", \"Action\": \"lambda:InvokeFunction\", \"Resource\": \"arn:aws:lambda:us-east-1:000000000000:function:uwb-raport\", \"Principal\": \"*\", \"Condition\": {\"Bool\": {\"lambda:InvokedViaFunctionUrl\": \"true\"}}}"
+}
+
+> docker compose cp template.html localstack:/tmp/template.html
+ uwb-lab2-localstack-1 Copying template.html to uwb-lab2-localstack-1:/tmp/template.html
+ uwb-lab2-localstack-1 Copied template.html to uwb-lab2-localstack-1:/tmp/template.html
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api put-object --bucket uwb-raport-templates --key template.html --body /tmp/template.html --content-type "text/html; charset=utf-8"
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "ETag": "\"78520593a2e5e9cc2f0adacd6f8a5535\"",
+    "ChecksumCRC32": "fxhnzQ==",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256"
+}
+
+> docker compose exec -T localstack awslocal --region us-east-1 s3api get-object --bucket uwb-raport-templates --key template.html /tmp/readback.html
+============================================================================
+  WARNING: 'awslocal' is deprecated. Use 'lstk aws' instead.
+============================================================================
+
+  'awslocal' no longer receives updates.
+
+  Get started with 'lstk', the new LocalStack CLI:
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/
+
+  Switch your scripts and CI workflows to 'lstk aws':
+  https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/migration/#infrastructure-as-code
+
+============================================================================
+
+Continuing with 'awslocal'...
+
+{
+    "AcceptRanges": "bytes",
+    "LastModified": "Fri, 27 Nov 2026 14:54:37 GMT",
+    "ContentLength": 37527,
+    "ETag": "\"78520593a2e5e9cc2f0adacd6f8a5535\"",
+    "ChecksumCRC32": "fxhnzQ==",
+    "ChecksumType": "FULL_OBJECT",
+    "ContentType": "text/html; charset=utf-8",
+    "ServerSideEncryption": "AES256",
+    "Metadata": {}
+}
+
+> docker compose cp localstack:/tmp/readback.html dowody\template-from-s3.html
+ uwb-lab2-localstack-1 Copying uwb-lab2-localstack-1:/tmp/readback.html to dowody\template-from-s3.html
+ uwb-lab2-localstack-1 Copied uwb-lab2-localstack-1:/tmp/readback.html to dowody\template-from-s3.html
