@@ -1,0 +1,20 @@
+deployment.apps/uwb-orders unchanged
+service/uwb-orders unchanged
+deployment "uwb-orders" successfully rolled out
+{"decision": "APPROVED", "reason": "AVAILABLE", "apiVersion": "v1"}
+deployment.apps/uwb-orders image updated
+Waiting for deployment "uwb-orders" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "uwb-orders" rollout to finish: 1 old replicas are pending termination...
+deployment "uwb-orders" successfully rolled out
+{"decision": "APPROVED", "reason": "AVAILABLE", "apiVersion": "v2"}
+Warning: resource deployments/uwb-orders was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/uwb-orders rolled back
+Waiting for deployment "uwb-orders" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "uwb-orders" rollout to finish: 1 old replicas are pending termination...
+deployment "uwb-orders" successfully rolled out
+{"decision": "APPROVED", "reason": "AVAILABLE", "apiVersion": "v1"}
+deployment.apps/uwb-orders 
+REVISION  CHANGE-CAUSE
+4         <none>
+5         <none>
+

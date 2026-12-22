@@ -7,7 +7,7 @@
       "scenario": "normal",
       "sku": "SKU-A",
       "quantity": "1",
-      "requestId": "70fea527-8491-4c10-89c3-1cb9e7c110c0",
+      "requestId": "221a7f28-25f8-46c8-bc90-b17152929e2e",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -17,7 +17,7 @@
       "scenario": "normal",
       "sku": "SKU-A",
       "quantity": "3",
-      "requestId": "7c9a2a12-2385-433a-ad82-cab01b22144d",
+      "requestId": "2654fdf8-9527-4160-a697-cdeb61acf077",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -27,7 +27,7 @@
       "scenario": "normal",
       "sku": "SKU-B",
       "quantity": "2",
-      "requestId": "7c37218b-f491-4633-b4dc-20985903bea7",
+      "requestId": "5fbad516-0c7a-4c9f-a779-cf44b0ddf21d",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -37,7 +37,7 @@
       "scenario": "normal",
       "sku": "SKU-B",
       "quantity": "3",
-      "requestId": "c0b8ebc4-76fb-4958-8798-87ec547bfffe",
+      "requestId": "6991fc42-573a-48b9-84db-102610f077a7",
       "decision": "REJECTED",
       "reason": "OUT_OF_STOCK"
     },
@@ -47,7 +47,7 @@
       "scenario": "normal",
       "sku": "SKU-A",
       "quantity": "5",
-      "requestId": "4c9af62d-bd97-47fe-97a4-06d783c66c39",
+      "requestId": "d7685dc9-b1bd-4523-915f-19ca76a5d864",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -57,7 +57,7 @@
       "scenario": "normal",
       "sku": "SKU-A",
       "quantity": "6",
-      "requestId": "90abdc2d-bfd1-4a22-9a1e-65390e35b430",
+      "requestId": "af9f94c5-4704-46b3-9414-2a00a2ded944",
       "decision": "REJECTED",
       "reason": "OUT_OF_STOCK"
     },
@@ -67,7 +67,7 @@
       "scenario": "normal",
       "sku": "SKU-B",
       "quantity": "4",
-      "requestId": "a68e89c1-c875-4efa-be00-a29117c1f468",
+      "requestId": "bc33d537-2b0d-4c33-90cb-3168cf105d4c",
       "decision": "REJECTED",
       "reason": "OUT_OF_STOCK"
     },
@@ -77,7 +77,7 @@
       "scenario": "normal",
       "sku": "SKU-X",
       "quantity": "1",
-      "requestId": "bdacaa0f-9a51-4294-a4ea-d23dde1b9e4e",
+      "requestId": "f32e915f-eb53-434a-a7a5-4e0e26b3bdc8",
       "decision": "REJECTED",
       "reason": "UNKNOWN_SKU"
     },
@@ -87,7 +87,7 @@
       "scenario": "transient_once",
       "sku": "SKU-A",
       "quantity": "1",
-      "requestId": "3777c0df-0b0c-4cdb-8806-8be6bf5495c1",
+      "requestId": "d537529e-f6d9-4a08-a5b0-e7bdce97ebe7",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -97,7 +97,7 @@
       "scenario": "transient_once",
       "sku": "SKU-A",
       "quantity": "4",
-      "requestId": "cfd5441b-4d4d-4793-95f7-78e469fd3122",
+      "requestId": "da5bf02c-df78-408d-b9ec-81bcf5d81117",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -107,7 +107,7 @@
       "scenario": "transient_once",
       "sku": "SKU-B",
       "quantity": "1",
-      "requestId": "f38d50c9-5269-4af0-b35c-4ff1869cb06f",
+      "requestId": "41b7d6f0-d0ec-488a-86e9-430337edc954",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     },
@@ -117,7 +117,7 @@
       "scenario": "transient_once",
       "sku": "SKU-B",
       "quantity": "2",
-      "requestId": "58326742-6329-4d32-9f87-1bae16e1a27c",
+      "requestId": "aefd617e-63dc-4afe-96bb-57350bf233bf",
       "decision": "APPROVED",
       "reason": "AVAILABLE"
     }

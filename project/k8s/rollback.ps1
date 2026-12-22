@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Apply failed' }
 $probe = "import json,urllib.request; d=json.dumps({'sku':'SKU-A','quantity':2}).encode(); r=urllib.request.Request('http://127.0.0.1:8080/decision',data=d,headers={'Content-Type':'application/json'}); print(urllib.request.urlopen(r).read().decode())"
 function Show-LabDecision {
     Invoke-LabKubectl rollout status deployment/uwb-orders --timeout=120s
-    Invoke-LabKubectl exec deployment/uwb-orders -- python -c $probe
+    Invoke-LabKubectl exec deployment/uwb-orders '--' python -c $probe
 }
 Show-LabDecision
 Invoke-LabKubectl set image deployment/uwb-orders "orders=$ImageV2"

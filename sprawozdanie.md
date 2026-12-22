@@ -43,19 +43,26 @@ analiza danych w arkuszu lub Amazon Athena.
 
 Przygotowano Dockerfile, interfejs HTTP oraz workflow testujące zmiany.
 Konfiguracja wdrożenia używa OIDC, aktualizuje funkcję API i publikuje obraz
-w ECR po skonfigurowaniu roli. Test HTTP wykonano lokalnie bez kontenera.
-Wdrożenie i publikacja obrazu wymagają weryfikacji. Alternatywą dla GitHub
+w ECR po skonfigurowaniu roli. Zbudowano lokalnie obrazy v1 i v2.
+Publikacja do ECR i wdrożenie przez GitHub Actions wymagają konfiguracji OIDC
+i weryfikacji. Alternatywą dla GitHub
 Actions jest AWS CodePipeline.
 
 ## Lab 8 — Kubernetes
 
 Przygotowano Deployment, Service i skrypt aktualizacji oraz rollbacku.
-Skrypt sprawdza odpowiedź HTTP po każdej zmianie obrazu. Próba w klastrze
-lokalnym i demonstracja AWS pozostają do wykonania. Alternatywą dla lokalnego
+Skrypt sprawdza odpowiedź HTTP po każdej zmianie obrazu. W lokalnym klastrze
+kind potwierdzono v1 → v2 → v1 i decyzję APPROVED. Wynik zapisano w
+lab8/rollback-kind.txt. Alternatywą dla lokalnego
 klastra jest zarządzany EKS, który może generować dodatkowe koszty.
 
 ## Weryfikacja
 
 Testy jednostkowe i lokalny test HTTP projektu przeszły. Szablony CloudFormation
-sprawdzono przez cfn-lint. Dowody z AWS, Actions i Kubernetes należy uzupełnić
-po rzeczywistym uruchomieniu zgodnie z instrukcjami w katalogach lab4–lab8.
+sprawdzono przez cfn-lint. W regionie eu-north-1 stos uwb-kamila-orders uzyskał
+CREATE_COMPLETE i UPDATE_COMPLETE. W konsoli Lambda sprawdzono zapis DRAFT
+(201), wysłanie do SQS (202) i odczyt COMPLETED / APPROVED (200).
+Szczegóły zapisano w lab4/aws-console.md. Wywołania wykonano bezpośrednio
+w konsoli Lambda. Podpisane wywołanie API Gateway, analiza z S3 i wdrożenie
+GitHub Actions do AWS wymagają dalszej weryfikacji. Lokalną próbę Kubernetes
+zapisano w lab8/rollback-kind.txt.
