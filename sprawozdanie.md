@@ -64,5 +64,8 @@ CREATE_COMPLETE i UPDATE_COMPLETE. W konsoli Lambda sprawdzono zapis DRAFT
 (201), wysłanie do SQS (202) i odczyt COMPLETED / APPROVED (200).
 Szczegóły zapisano w lab4/aws-console.md. Wywołania wykonano bezpośrednio
 w konsoli Lambda. Podpisane wywołanie API Gateway, analiza z S3 i wdrożenie
-GitHub Actions do AWS wymagają dalszej weryfikacji. Lokalną próbę Kubernetes
-zapisano w lab8/rollback-kind.txt.
+GitHub Actions do AWS wymagają dalszej weryfikacji. Testy CI zakończyły się
+pomyślnie w [przebiegu 2](https://github.com/kamilakostyliova-hue/uwb-lab2/actions/runs/51178257107).
+Publikacja pozostaje wyłączona. Konsola IAM oznaczyła dostawców tożsamości jako
+niedostępnych bez aktywacji funkcji zaawansowanych. Aktywacji nie wykonano.
+Lokalną próbę Kubernetes zapisano w lab8/rollback-kind.txt.
