@@ -58,7 +58,7 @@ def main():
         # Submit independently so SQS visibility delays overlap for retry cases.
         def process(row):
             return run([row], AwsTransport(outputs["ApiUrl"], args.region))[0]
-        with ThreadPoolExecutor(max_workers=12) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             results = list(pool.map(process, rows))
         evidence["checks"].append({"check": "Signed API and worker", "results": results})
         retry = next(r["requestId"] for r in results if r["scenario"] == "transient_once")

@@ -3,6 +3,7 @@ import argparse
 import csv
 import io
 import json
+import random
 import time
 import uuid
 import urllib.request
@@ -50,16 +51,27 @@ class AwsTransport:
         from botocore.auth import SigV4Auth
         from botocore.awsrequest import AWSRequest
         body = json.dumps(data).encode() if data is not None else None
-        req = AWSRequest(method=method, url=self.url + path, data=body,
-                         headers={'Content-Type': 'application/json'})
-        SigV4Auth(self.session.get_credentials().get_frozen_credentials(),
-                  'execute-api', self.region).add_auth(req)
-        http = urllib.request.Request(req.url, data=body, headers=dict(req.headers), method=method)
-        try:
-            with urllib.request.urlopen(http, timeout=30) as resp:
-                return resp.status, json.load(resp)
-        except urllib.error.HTTPError as exc:
-            return exc.code, json.loads(exc.read())
+        for attempt in range(9):
+            req = AWSRequest(method=method, url=self.url + path, data=body,
+                             headers={'Content-Type': 'application/json'})
+            SigV4Auth(self.session.get_credentials().get_frozen_credentials(),
+                      'execute-api', self.region).add_auth(req)
+            http = urllib.request.Request(req.url, data=body, headers=dict(req.headers), method=method)
+            try:
+                with urllib.request.urlopen(http, timeout=30) as resp:
+                    return resp.status, json.load(resp)
+            except urllib.error.HTTPError as exc:
+                raw = exc.read()
+                try:
+                    result = json.loads(raw)
+                except ValueError:
+                    result = {"error": raw.decode("utf-8", errors="replace")[:200]}
+                if exc.code not in (429, 500, 502, 503, 504) or attempt == 8:
+                    return exc.code, result
+            except urllib.error.URLError:
+                if attempt == 8:
+                    raise
+            time.sleep(min(20, 2 ** attempt) + random.random())
 
     def post(self, data):
         return self.call('POST', '/requests', data)
