@@ -77,7 +77,7 @@ def run(rows, transport):
         code, result = transport.post(data)
         if code != 202:
             raise RuntimeError(f'POST {rid}: {code} {result}')
-        deadline = time.monotonic() + 180
+        deadline = time.monotonic() + 420
         while True:
             code, result = transport.get(rid)
             if code != 200:

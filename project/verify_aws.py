@@ -9,6 +9,7 @@ import io
 import json
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import boto3
@@ -54,7 +55,11 @@ def main():
         rows = list(csv.DictReader(io.StringIO(obj["Body"].read().decode("utf-8-sig"))))
         assert len(rows) == 12
         evidence["checks"].append({"check": "Read S3 sample", "http": 200, "records": len(rows)})
-        results = run(rows, transport)
+        # Submit independently so SQS visibility delays overlap for retry cases.
+        def process(row):
+            return run([row], AwsTransport(outputs["ApiUrl"], args.region))[0]
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            results = list(pool.map(process, rows))
         evidence["checks"].append({"check": "Signed API and worker", "results": results})
         retry = next(r["requestId"] for r in results if r["scenario"] == "transient_once")
         logs = session.client("logs")
