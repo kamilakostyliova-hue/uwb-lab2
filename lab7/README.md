@@ -30,5 +30,7 @@ z modułem reguł dla trzech danych wejściowych. ZIP i archiwum obrazu są
 udostępniane jako artefakt `orders-<SHA>` w danym przebiegu Actions przez 7 dni.
 
 Ten wariant pozwala sprawdzić budowanie i działanie obrazu bez dostępu do AWS.
+W [przebiegu 5](https://github.com/kamilakostyliova-hue/uwb-lab2/actions/runs/51180338913)
+zadania test i package zakończyły się sukcesem, a artefakt jest dostępny.
 Publikacja w ECR i aktualizacja Lambda pozostają wyłączone do czasu
 uzgodnienia dostępu OIDC. Akceptację wariantu zastępczego ustala prowadzący.
