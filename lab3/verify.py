@@ -15,7 +15,7 @@ BUCKET = "uwb-kamila-lab3"
 OWN = "kamila/input/orders.csv"
 CONTROL = "control/input/control.csv"
 ROLE = "uwb-kamila-input-reader"
-ENDPOINT = "http://localhost:4566"
+ENDPOINT = "http://localhost:4567"
 REGION = "us-east-1"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--aws", action="store_true", help="Create resources in actual AWS; requires agreed settings")

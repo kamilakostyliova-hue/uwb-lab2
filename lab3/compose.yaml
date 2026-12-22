@@ -1,12 +1,10 @@
 name: uwb-lab3
 services:
   localstack:
-    image: localstack/localstack:latest
+    image: localstack/localstack:3.8.1
     ports:
       - "127.0.0.1:4567:4566"
     environment:
-      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Use --env-file ../.env}
-      ENFORCE_IAM: "1"
       SERVICES: s3,iam,sts
       AWS_DEFAULT_REGION: us-east-1
     volumes:

@@ -1,0 +1,18 @@
+name: uwb-kamila-e2e
+services:
+  localstack:
+    image: localstack/localstack:3.8.1
+    ports:
+      - "127.0.0.1:4567:4566"
+  # Lambda execution requires Docker. Keep the emulator isolated from other projects.
+    environment:
+      SERVICES: s3,dynamodb,sqs,lambda,apigateway,iam,sts,logs
+      AWS_DEFAULT_REGION: us-east-1
+      LAMBDA_DOCKER_NETWORK: uwb-kamila-e2e_default
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4566/_localstack/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 30

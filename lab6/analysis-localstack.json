@@ -1,0 +1,180 @@
+{
+  "environment": "LocalStack 3.8.1; not AWS",
+  "checks": [
+    {
+      "check": "S3 private sample round trip"
+    },
+    {
+      "check": "Lambda functions active"
+    },
+    {
+      "check": "API to DynamoDB and SQS with worker disabled",
+      "requestId": "86e25607-6e47-437b-87ba-405ec8fdc991",
+      "post": 202,
+      "get": {
+        "requestId": "86e25607-6e47-437b-87ba-405ec8fdc991",
+        "status": "PENDING",
+        "apiVersion": "v1"
+      }
+    },
+    {
+      "check": "Worker completion and API validation",
+      "get": {
+        "requestId": "86e25607-6e47-437b-87ba-405ec8fdc991",
+        "status": "COMPLETED",
+        "apiVersion": "v1",
+        "result": {
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        }
+      },
+      "duplicate": 200,
+      "conflict": 409,
+      "invalid": 400,
+      "missing": 404
+    },
+    {
+      "check": "S3 sample through HTTP, SQS and worker",
+      "cases": 12,
+      "counts": {
+        "('standard', 'APPROVED')": 3,
+        "('standard', 'REJECTED')": 1,
+        "('limit', 'APPROVED')": 1,
+        "('limit', 'REJECTED')": 3,
+        "('retry', 'APPROVED')": 4
+      },
+      "results": [
+        {
+          "caseId": "O01",
+          "group": "standard",
+          "scenario": "normal",
+          "sku": "SKU-A",
+          "quantity": "1",
+          "requestId": "83ebbc3c-e936-4f63-b5f3-fe7b4fe08eec",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O02",
+          "group": "standard",
+          "scenario": "normal",
+          "sku": "SKU-A",
+          "quantity": "3",
+          "requestId": "79009066-1b83-4c75-907b-40a6347edd27",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O03",
+          "group": "standard",
+          "scenario": "normal",
+          "sku": "SKU-B",
+          "quantity": "2",
+          "requestId": "84dbb430-1ad5-4d3b-a724-f55e594a6aab",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O04",
+          "group": "standard",
+          "scenario": "normal",
+          "sku": "SKU-B",
+          "quantity": "3",
+          "requestId": "86472ce0-a0bf-4542-9fff-2f7631a06457",
+          "decision": "REJECTED",
+          "reason": "OUT_OF_STOCK"
+        },
+        {
+          "caseId": "O05",
+          "group": "limit",
+          "scenario": "normal",
+          "sku": "SKU-A",
+          "quantity": "5",
+          "requestId": "f444fc43-f597-46d2-80b2-9943bdbb6f1c",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O06",
+          "group": "limit",
+          "scenario": "normal",
+          "sku": "SKU-A",
+          "quantity": "6",
+          "requestId": "5439ed87-201f-4a46-a31f-af583c3b12af",
+          "decision": "REJECTED",
+          "reason": "OUT_OF_STOCK"
+        },
+        {
+          "caseId": "O07",
+          "group": "limit",
+          "scenario": "normal",
+          "sku": "SKU-B",
+          "quantity": "4",
+          "requestId": "443903ca-7faf-4ca6-95d2-fe33896af3d0",
+          "decision": "REJECTED",
+          "reason": "OUT_OF_STOCK"
+        },
+        {
+          "caseId": "O08",
+          "group": "limit",
+          "scenario": "normal",
+          "sku": "SKU-X",
+          "quantity": "1",
+          "requestId": "6a7dfa88-435c-4bf7-ac7c-b499c82c9b79",
+          "decision": "REJECTED",
+          "reason": "UNKNOWN_SKU"
+        },
+        {
+          "caseId": "O09",
+          "group": "retry",
+          "scenario": "transient_once",
+          "sku": "SKU-A",
+          "quantity": "1",
+          "requestId": "11af04e2-4d0b-4867-aa81-de577d2a6f84",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O10",
+          "group": "retry",
+          "scenario": "transient_once",
+          "sku": "SKU-A",
+          "quantity": "4",
+          "requestId": "10ad77a9-0534-4f74-a4ae-cb0f5b104808",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O11",
+          "group": "retry",
+          "scenario": "transient_once",
+          "sku": "SKU-B",
+          "quantity": "1",
+          "requestId": "f3835279-4277-40cd-98bc-5175715822fd",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        },
+        {
+          "caseId": "O12",
+          "group": "retry",
+          "scenario": "transient_once",
+          "sku": "SKU-B",
+          "quantity": "2",
+          "requestId": "b130d21f-2e0b-41d8-97f8-59e1eddc7f92",
+          "decision": "APPROVED",
+          "reason": "AVAILABLE"
+        }
+      ]
+    },
+    {
+      "check": "Worker log correlation",
+      "requestId": "11af04e2-4d0b-4867-aa81-de577d2a6f84",
+      "stages": [
+        "processing",
+        "transient_failure",
+        "processing",
+        "completed"
+      ]
+    }
+  ]
+}
