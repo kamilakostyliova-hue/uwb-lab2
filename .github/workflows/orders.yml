@@ -1,0 +1,57 @@
+name: Orders CI and deployment
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: Demonstrate that failed tests block deployment
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tests -v
+        working-directory: project
+      - name: Controlled failure
+        if: github.event_name == 'workflow_dispatch' && inputs.simulate_failure
+        run: exit 1
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      FUNCTION_NAME: ${{ vars.API_FUNCTION_NAME }}
+      REPOSITORY_URI: ${{ vars.ECR_REPOSITORY_URI }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Package API
+        working-directory: project
+        run: |
+          python -c "import zipfile,pathlib; z=zipfile.ZipFile('api.zip','w',zipfile.ZIP_DEFLATED); [z.write(p) for p in pathlib.Path('app').glob('*.py')]; z.close()"
+      - name: Update existing API function
+        working-directory: project
+        run: aws lambda update-function-code --function-name "$FUNCTION_NAME" --zip-file fileb://api.zip
+      - name: Log in to ECR
+        run: aws ecr get-login-password | docker login --username AWS --password-stdin "${REPOSITORY_URI%%/*}"
+      - name: Publish image
+        working-directory: project
+        run: |
+          docker build --build-arg API_VERSION="$(python -c 'from app.version import VERSION; print(VERSION)')" -t "$REPOSITORY_URI:$GITHUB_SHA" .
+          docker push "$REPOSITORY_URI:$GITHUB_SHA"

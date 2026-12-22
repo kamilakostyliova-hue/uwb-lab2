@@ -1,0 +1,142 @@
+{
+  "environment": "local simulation",
+  "results": [
+    {
+      "caseId": "O01",
+      "group": "standard",
+      "scenario": "normal",
+      "sku": "SKU-A",
+      "quantity": "1",
+      "requestId": "70fea527-8491-4c10-89c3-1cb9e7c110c0",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O02",
+      "group": "standard",
+      "scenario": "normal",
+      "sku": "SKU-A",
+      "quantity": "3",
+      "requestId": "7c9a2a12-2385-433a-ad82-cab01b22144d",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O03",
+      "group": "standard",
+      "scenario": "normal",
+      "sku": "SKU-B",
+      "quantity": "2",
+      "requestId": "7c37218b-f491-4633-b4dc-20985903bea7",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O04",
+      "group": "standard",
+      "scenario": "normal",
+      "sku": "SKU-B",
+      "quantity": "3",
+      "requestId": "c0b8ebc4-76fb-4958-8798-87ec547bfffe",
+      "decision": "REJECTED",
+      "reason": "OUT_OF_STOCK"
+    },
+    {
+      "caseId": "O05",
+      "group": "limit",
+      "scenario": "normal",
+      "sku": "SKU-A",
+      "quantity": "5",
+      "requestId": "4c9af62d-bd97-47fe-97a4-06d783c66c39",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O06",
+      "group": "limit",
+      "scenario": "normal",
+      "sku": "SKU-A",
+      "quantity": "6",
+      "requestId": "90abdc2d-bfd1-4a22-9a1e-65390e35b430",
+      "decision": "REJECTED",
+      "reason": "OUT_OF_STOCK"
+    },
+    {
+      "caseId": "O07",
+      "group": "limit",
+      "scenario": "normal",
+      "sku": "SKU-B",
+      "quantity": "4",
+      "requestId": "a68e89c1-c875-4efa-be00-a29117c1f468",
+      "decision": "REJECTED",
+      "reason": "OUT_OF_STOCK"
+    },
+    {
+      "caseId": "O08",
+      "group": "limit",
+      "scenario": "normal",
+      "sku": "SKU-X",
+      "quantity": "1",
+      "requestId": "bdacaa0f-9a51-4294-a4ea-d23dde1b9e4e",
+      "decision": "REJECTED",
+      "reason": "UNKNOWN_SKU"
+    },
+    {
+      "caseId": "O09",
+      "group": "retry",
+      "scenario": "transient_once",
+      "sku": "SKU-A",
+      "quantity": "1",
+      "requestId": "3777c0df-0b0c-4cdb-8806-8be6bf5495c1",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O10",
+      "group": "retry",
+      "scenario": "transient_once",
+      "sku": "SKU-A",
+      "quantity": "4",
+      "requestId": "cfd5441b-4d4d-4793-95f7-78e469fd3122",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O11",
+      "group": "retry",
+      "scenario": "transient_once",
+      "sku": "SKU-B",
+      "quantity": "1",
+      "requestId": "f38d50c9-5269-4af0-b35c-4ff1869cb06f",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    },
+    {
+      "caseId": "O12",
+      "group": "retry",
+      "scenario": "transient_once",
+      "sku": "SKU-B",
+      "quantity": "2",
+      "requestId": "58326742-6329-4d32-9f87-1bae16e1a27c",
+      "decision": "APPROVED",
+      "reason": "AVAILABLE"
+    }
+  ],
+  "summary": {
+    "standard": {
+      "completed": 4,
+      "rejected": 1,
+      "rejectionPercent": 25.0
+    },
+    "limit": {
+      "completed": 4,
+      "rejected": 3,
+      "rejectionPercent": 75.0
+    },
+    "retry": {
+      "completed": 4,
+      "rejected": 0,
+      "rejectionPercent": 0.0
+    }
+  }
+}

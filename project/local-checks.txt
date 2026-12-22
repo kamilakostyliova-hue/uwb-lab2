@@ -1,0 +1,22 @@
+$ python -m unittest discover -s tests -v
+exit=0
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "send_unconfirmed"}
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "accepted"}
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "processing"}
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "transient_failure"}
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "processing"}
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "completed"}
+{"requestId": "f313c8a8-5f22-44f2-92f3-8e3e23973964", "stage": "already_completed"}
+test_local_http (test_http.HttpTests.test_local_http) ... ok
+test_draft_and_conflict (test_project.ProjectTests.test_draft_and_conflict) ... ok
+test_invalid_and_missing (test_project.ProjectTests.test_invalid_and_missing) ... ok
+test_retry_and_duplicate (test_project.ProjectTests.test_retry_and_duplicate) ... ok
+test_rules (test_project.ProjectTests.test_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.616s
+
+OK
+
+$ cfn-lint template.yaml oidc-role.yaml
+exit=0

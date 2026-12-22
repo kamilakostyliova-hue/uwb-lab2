@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uwb-orders
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: uwb-orders
+  template:
+    metadata:
+      labels:
+        app: uwb-orders
+    spec:
+      containers:
+        - name: orders
+          image: IMAGE_V1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: uwb-orders
+spec:
+  selector:
+    app: uwb-orders
+  ports:
+    - port: 8080
+      targetPort: 8080
