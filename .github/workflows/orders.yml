@@ -24,8 +24,36 @@ jobs:
       - name: Controlled failure
         if: github.event_name == 'workflow_dispatch' && inputs.simulate_failure
         run: exit 1
-  deploy:
+  package:
     needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Package Lambda
+        working-directory: project
+        run: python package_lambda.py
+      - name: Build and verify container
+        working-directory: project
+        run: |
+          version=$(python -c 'from app.version import VERSION; print(VERSION)')
+          docker build --build-arg API_VERSION="$version" -t "uwb-orders:$GITHUB_SHA" .
+          container=$(docker run -d -p 127.0.0.1:8080:8080 "uwb-orders:$GITHUB_SHA")
+          trap 'docker rm -f "$container"' EXIT
+          python container_smoke.py --url http://127.0.0.1:8080 --version "$version"
+          docker save "uwb-orders:$GITHUB_SHA" | gzip > orders-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orders-${{ github.sha }}
+          path: |
+            project/api.zip
+            project/orders-image.tar.gz
+          retention-days: 7
+          if-no-files-found: error
+  deploy:
+    needs: package
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' && vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-latest
     permissions:
@@ -41,10 +69,10 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - name: Package API
-        working-directory: project
-        run: |
-          python -c "import zipfile,pathlib; z=zipfile.ZipFile('api.zip','w',zipfile.ZIP_DEFLATED); [z.write(p) for p in pathlib.Path('app').glob('*.py')]; z.close()"
+      - uses: actions/download-artifact@v4
+        with:
+          name: orders-${{ github.sha }}
+          path: project
       - name: Update existing API function
         working-directory: project
         run: aws lambda update-function-code --function-name "$FUNCTION_NAME" --zip-file fileb://api.zip
@@ -53,5 +81,6 @@ jobs:
       - name: Publish image
         working-directory: project
         run: |
-          docker build --build-arg API_VERSION="$(python -c 'from app.version import VERSION; print(VERSION)')" -t "$REPOSITORY_URI:$GITHUB_SHA" .
+          gzip -dc orders-image.tar.gz | docker load
+          docker tag "uwb-orders:$GITHUB_SHA" "$REPOSITORY_URI:$GITHUB_SHA"
           docker push "$REPOSITORY_URI:$GITHUB_SHA"

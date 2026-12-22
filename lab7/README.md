@@ -21,3 +21,14 @@ Testy CI przeszły w [przebiegu 2](https://github.com/kamilakostyliova-hue/uwb-l
 Publikacji do ECR i aktualizacji Lambdy z GitHub Actions nie wykonano.
 W używanym projekcie AWS konsola IAM wymagała aktywacji funkcji
 zaawansowanych, aby otworzyć dostawców tożsamości. Aktywacji nie wykonano.
+
+## Wariant zastępczy do uzgodnienia z prowadzącym
+
+Po testach GitHub Actions buduje ZIP funkcji Lambda oraz obraz Docker z tego
+samego commita. Uruchamia kontener na runnerze i porównuje odpowiedzi HTTP
+z modułem reguł dla trzech danych wejściowych. ZIP i archiwum obrazu są
+udostępniane jako artefakt `orders-<SHA>` w danym przebiegu Actions przez 7 dni.
+
+Ten wariant pozwala sprawdzić budowanie i działanie obrazu bez dostępu do AWS.
+Publikacja w ECR i aktualizacja Lambda pozostają wyłączone do czasu
+uzgodnienia dostępu OIDC. Akceptację wariantu zastępczego ustala prowadzący.

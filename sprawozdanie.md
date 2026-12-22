@@ -69,3 +69,7 @@ pomyślnie w [przebiegu 2](https://github.com/kamilakostyliova-hue/uwb-lab2/acti
 Publikacja pozostaje wyłączona. Konsola IAM oznaczyła dostawców tożsamości jako
 niedostępnych bez aktywacji funkcji zaawansowanych. Aktywacji nie wykonano.
 Lokalną próbę Kubernetes zapisano w lab8/rollback-kind.txt.
+
+Przygotowano wariant zastępczy Lab 7 do uzgodnienia z prowadzącym. CI buduje
+ZIP Lambda i obraz Docker, sprawdza odpowiedzi HTTP i zapisuje oba artefakty
+w GitHub Actions. Publikacja w ECR wymaga osobnego dostępu AWS.
